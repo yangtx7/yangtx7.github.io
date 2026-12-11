@@ -30,7 +30,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
-        },{id: "post-breath-of-the-wild",
+        },{id: "post-arg2-dev-blog-i",
+        
+          title: "arg2 Dev Blog I",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/arg2-dev-blog-1/";
+          
+        },
+      },{id: "post-breath-of-the-wild",
         
           title: "Breath of the Wild",
         
