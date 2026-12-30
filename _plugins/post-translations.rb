@@ -26,7 +26,9 @@ Jekyll::Hooks.register :site, :post_read do |site|
 
     en.data["translation_url"] = zh.url
     en.data["translation_lang"] = zh.data["lang"]
+    en.data["translation_title"] = zh.data["title"]
     zh.data["translation_url"] = en.url
     zh.data["translation_lang"] = en.data["lang"] || default_lang
+    zh.data["translation_title"] = en.data["title"]
   end
 end

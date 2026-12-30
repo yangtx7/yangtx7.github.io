@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{% assign is_zh = false %}
+{% if page.lang == 'zh-CN' %}
+  {% assign is_zh = true %}
+{% endif %}
+<article class="post">
+  <nav class="breadcrumb">
+    <a href="{{ '/' | relative_url }}">{{ site.title }}</a> /
+    <a href="{{ '/blog/' | relative_url }}">{% if is_zh %}博客{% else %}Blog{% endif %}</a>
+  </nav>
+
+  <header class="post-header">
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta">
+      {% if is_zh %}
+        {{ page.date | date: '%Y年%-m月%-d日' }}
+      {% else %}
+        {{ page.date | date: '%Y-%m-%d' }}
+      {% endif %}
+      {% if page.tags and page.tags.size > 0 %}
+        &middot; [{{ page.tags | join: ', ' }}]
+      {% endif %}
+      {% if page.translation_url %}
+        &middot;
+        {% if is_zh %}
+          <a href="{{ page.translation_url | relative_url }}" hreflang="{{ page.translation_lang }}" lang="{{ page.translation_lang }}">English</a> | <b>中文</b>
+        {% else %}
+          <b>English</b> | <a class="zh" href="{{ page.translation_url | relative_url }}" hreflang="{{ page.translation_lang }}" lang="{{ page.translation_lang }}">中文</a>
+        {% endif %}
+      {% endif %}
+    </p>
+  </header>
+
+  <hr class="rule">
+
+  <div class="post-content">
+{{ content }}
+  </div>
+
+  <hr class="rule">
+
+  <nav class="post-nav">
+    {% if page.next %}
+    <div>{% if is_zh %}下一篇：{% else %}Next: {% endif %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a></div>
+    {% endif %}
+    {% if page.previous %}
+    <div>{% if is_zh %}上一篇：{% else %}Previous: {% endif %}<a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a></div>
+    {% endif %}
+    <div><a href="{{ '/' | relative_url }}">&larr; {% if is_zh %}返回首页{% else %}Back to home{% endif %}</a></div>
+  </nav>
+</article>

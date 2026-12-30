@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<table class="profile">
+  <tr>
+    <td class="avatar">
+      <a href="{{ '/assets/img/blog-avatar.jpeg' | relative_url }}"><img src="{{ '/assets/img/blog-avatar-small.jpeg' | relative_url }}" height="120" alt="Tianxing Yang"></a>
+    </td>
+    <td>
+      <div class="name">Tianxing Yang</div>
+      <p class="contact">
+        <a href="mailto:ytx24@mails.tsinghua.edu.cn">ytx24@mails.tsinghua.edu.cn</a>
+      </p>
+    </td>
+  </tr>
+</table>
+
+<p>
+  Personal homepage and blog.
+  Links:
+  <a href="{{ '/blog/' | relative_url }}">Blog</a>,
+  <a href="https://github.com/yangtx7">GitHub</a>,
+  <a href="https://x.com/Tianxing_Yang">X</a>,
+  <a href="{{ '/assets/img/wechat-qr.JPG' | relative_url }}">WeChat</a>.
+</p>
+
+<div class="section-title">Recent News</div><hr class="sbreak">
+{% for post in site.posts limit:5 %}
+<div class="item">
+  New blog post: <a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.translation_url %} (<a class="zh" href="{{ post.translation_url | relative_url }}" title="{{ post.translation_title | escape }}">中文</a>){% endif %} <span class="meta">({{ post.date | date: "%b %-d, %Y" }})</span>
+</div>
+{% endfor %}
+
+<div class="section-title">Preprints</div><hr class="sbreak">
+<!-- <div class="item"><a href="https://arxiv.org/abs/0000.00000"><i>Preprint Title</i></a>, with Coauthor. (<a class="code" href="#">code</a>)</div> -->
+
+<div class="section-title">Publications</div><hr class="sbreak">
+<!--
+<div class="item">
+  <a href="https://arxiv.org/abs/0000.00000"><i>Paper Title</i></a>, with Coauthor.<br>
+  &emsp;<a class="journal" href="#">Venue / Journal</a> (2026). (<a class="code" href="#">code</a>)
+</div>
+-->
